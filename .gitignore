@@ -1,0 +1,25 @@
+# Java / Spring Boot
+backend/target/
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+/.idea/
+
+# Node / React Native
+mobile/node_modules/
+mobile/.expo/
+mobile/.expo-shared/
+mobile/.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Env files
+*.env
+application-*.yml
