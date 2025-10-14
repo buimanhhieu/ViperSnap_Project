@@ -1,0 +1,55 @@
+# application.yml
+
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ViperSnap
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: namno383@gmail.com
+    password: fzbo epoc qyfj zkhb
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  # 👇 CẤU HÌNH FACEBOOK CHO OAUTH2
+  security:
+    oauth2:
+      client:
+        registration:
+          facebook:
+            client-id: YOUR_FACEBOOK_APP_ID  # <-- THAY THẾ GIÁ TRỊ NÀY
+            client-secret: YOUR_FACEBOOK_APP_SECRET # <-- THAY THẾ GIÁ TRỊ NÀY
+            # Đường dẫn chuyển hướng mặc định của Spring Security
+            redirect-uri: "{baseUrl}/oauth2/callback/{registrationId}"
+            scope: email,public_profile
+            client-name: Facebook
+
+# 👇 CẤU HÌNH CUSTOM REDIRECT URI (CHO FRONTEND)
+app:
+  oauth2:
+    # URL Frontend sẽ nhận JWT sau khi đăng nhập thành công
+    # Ví dụ: http://localhost:3000/oauth2/redirect
+    authorizedRedirectUris: http://localhost:3000/oauth2/redirect
+
+jwt:
+  secret: AbCdEfGhIjKlMnOpQrStUvWxYz1234567890AbCdEfGhIjKlMnOpQrStUvWxYz1234567890
+  expiration: 86400000
